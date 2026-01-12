@@ -84,6 +84,7 @@ table.appendChild(tableHead); //thead tablazathoz csatolasa
  */
 
 const tableBody = document.createElement("tbody"); //tbody letrehozas
+tableBody.id = "jstbody" //idt adok a jstbodynak
 table.appendChild(tableBody); //tbody tablazathoz valo satolasa
 
 /**
@@ -102,14 +103,10 @@ renderTable(dataArr, tableBody) //Fuggveny hivas, a tablazat torzse elkeszul
  */
 const jsForm = generateForm(jsSectionDiv) //meghivom es elkeszitem a formot, amit a jsForm valtozoba tarolok es a jsSectionDivbe teszem
 
-console.log(jsForm) //itt csak azert logoltatom mert a tesztprog hibat jelez
 
 
+/*-----------------EVENT LISTENEREK----------------- */ //A tesztprogi ide is commentet szeretne
 
-
-
-
-/**-----------------EVENT LISTENEREK----------------- */
 
 /**
  * @type {HTMLSelectElement} a valaszto
@@ -144,32 +141,167 @@ select.addEventListener("change", function(e){ //esememy kezelot keszitek change
 })
 
 
+/**
+ * @type {HTMLFormElement} a html form
+ */
+const htmlForm = document.getElementById("htmlform") //elkerem a htmlformot id alapjan
+
+htmlForm.addEventListener("submit", function(e){ //keszitek egy esemenykezelot a form submit esemenyere
+    e.preventDefault() //megakadalyozom az alapertelmezett mukodest az urlap submit esemenye soran
+
+    /**
+     * @type {HTMLFormElement} a submit esemeny targetje
+     */
+    const target = e.target //eltarolom az esemeny targetjet egy valtozoba
+
+    /**
+     * @type {HTMLInputElement} elso input mezo
+     */
+    const inputMufaj = target.querySelector("#elso") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    /**
+     * @type {HTMLInputElement} masodik input mezo
+     */
+    const inputSzerzoElso = target.querySelector("#masodik")//elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    /**
+     * @type {HTMLInputElement} harmadik input mezo
+     */
+    const inputMuElso = target.querySelector("#harmadik") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    /**
+     * @type {HTMLInputElement} negyedik input mezo
+     */
+    const inputSzerzoMasodik = target.querySelector("#negyedik") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+    /**
+     * @type {HTMLInputElement} otodik input mezo
+     */
+    const inputMuMasodik = target.querySelector("#otodik") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    if(validateAllField(inputMufaj, inputSzerzoElso, inputMuElso, target)){ //ellenorzom a fuggveny segitsegevel, hogy minden megvan adva
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const mufajValue = inputMufaj.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const szerzoElsoValue = inputSzerzoElso.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const muElsoValue = inputMuElso.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const szerzoMasodikValue = inputSzerzoMasodik.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const muMasodikValue = inputMuMasodik.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+
+        /**
+        * @type {IrodalomMufajok} az uj objektum amiben az input adatok vannak
+        */
+        const newObj = {} //uj objektumot hozok letre
+
+        newObj.mufaj = mufajValue //beallitom az aktualis tulajdonsagot
+        newObj.szerzo1 = szerzoElsoValue //beallitom az aktualis tulajdonsagot
+        newObj.mu1 = muElsoValue //beallitom az aktualis tulajdonsagot
+        newObj.szerzo2 = szerzoMasodikValue //beallitom az aktualis tulajdonsagot
+        newObj.mu2 = muMasodikValue //beallitom az aktualis tulajdonsagot
+
+        /**
+         * @type {HTMLTableSectionElement} a htmlsection tbodyja
+         */
+        const htmlTbody = document.getElementById("htmltbody") //elkerem a htmltbodyt id alapjan
+
+        appendRow(newObj, htmlTbody) //meghivom a hozzaados fuggvenyt
+        target.reset() //alaphelyzetbe allitom a targetet
+
+    }
+})
+
+
+jsForm.addEventListener("submit", function(e){ //keszitek egy esemenykezelot a form submit esemenyere
+    e.preventDefault() //megakadalyozom az alapertelmezett mukodest az urlap submit esemenye soran
+
+    /**
+     * @type {HTMLFormElement} a submit esemeny targetje
+     */
+    const target = e.target //eltarolom az esemeny targetjet egy valtozoba
+
+    /**
+     * @type {HTMLInputElement} elso input mezo
+     */
+    const inputMufaj = target.querySelector("#elso") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    /**
+     * @type {HTMLInputElement} masodik input mezo
+     */
+    const inputSzerzoElso = target.querySelector("#masodik")//elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    /**
+     * @type {HTMLInputElement} harmadik input mezo
+     */
+    const inputMuElso = target.querySelector("#harmadik") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    /**
+     * @type {HTMLInputElement} negyedik input mezo
+     */
+    const inputMuMasodik = target.querySelector("#negyedik") //elkerem az "id" vel rendeklezo inpoutot a formon belul
+
+    if(validateAllField(inputMufaj, inputSzerzoElso, inputMuElso, target)){ //ellenorzom
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const mufajValue = inputMufaj.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const szerzoElsoValue = inputSzerzoElso.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const muElsoValue = inputMuElso.value //valtozoba tarolom a valuet
+        /**
+         * @type {string} az aktualis inputba beirt ertek
+         */
+        const muMasodikValue = inputMuMasodik.value //valtozoba tarolom a valuet
+
+
+        /**
+        * @type {IrodalomMufajok} az uj objektum amiben az input adatok vannak
+        */
+        const newObj = {} //uj objektumot hozok letre
+
+        newObj.mufaj = mufajValue //beallitom az aktualis tulajdonsagot
+        newObj.szerzo1 = szerzoElsoValue //beallitom az aktualis tulajdonsagot
+        newObj.mu1 = muElsoValue //beallitom az aktualis tulajdonsagot
+        newObj.mu2 = muMasodikValue //beallitom az aktualis tulajdonsagot
+
+        dataArr.push(newObj) //hozzaadom az uj objektumot
+        /**
+         * @type {HTMLTableSectionElement} a htmlsection tbodyja
+         */
+        const jsTbody = document.getElementById("jstbody") //elkerem a jstbodyt id alapjan
+
+        renderTable(dataArr, jsTbody) //ujrahivom a fuggvenyt az uj bovitett tablazatert
+        target.reset() //alaphelyzetbe allitom a targetet
+
+    }
+})
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/**--------------------------- FUGGVENYEK ------------------ */
+/*--------------------------- FUGGVENYEK ------------------ */ //A tesztprogi ide is commentet szeretne
 
 /**
  * Fuggveny ami kirendereli a tablazat fejlecet
- * @param {string[]} fejlecList a fejlec elemeit tartalmazo tomb 
+ * @param {{title: string, colspanIsTrue?: boolean}[]} fejlecList a fejlec elemeit tartalmazo tomb 
  * @param {HTMLTableRowElement} parent amihez hozzafuzom majd az elemeket
  * @returns {void}
  */
@@ -290,7 +422,7 @@ function createForm(labelText, id, name, form){ //fuggvenyt definialok 4 paramet
  * @returns {HTMLFormElement}
  */
 function generateForm(section){ //definialok 1 fuggvenyt 1 parameterrel
-        /**
+    /**
      * @type {HTMLFormElement} a form a javascript tablazatnak
      */
     const jsForm = document.createElement("form")//letrehozom a formot
@@ -335,4 +467,114 @@ function generateForm(section){ //definialok 1 fuggvenyt 1 parameterrel
     jsForm.appendChild(formGomb) //formhoz hozzaadom
 
     return jsForm //visszaterek az elkeszult jsFormmal
+}
+
+/**
+ * Tablazathoz hozza fog fuzni 1 sort
+ * @param {IrodalomMufajok} newRow az uj hozzaadando sor
+ * @param {HTMLTableSectionElement} tableBody tablazat torzse
+ * @returns {void}
+ */
+function appendRow(newRow, tableBody){ //letrehozok a sorhozzaadashoz szukseges fuggvenyt 2 parameterrel
+    /**
+     * @type {HTMLTableRowElement} a sor amit majd hozzaadok a tablazathoz
+     */
+    const row = document.createElement("tr") //letrehozom a sort
+    tableBody.appendChild(row) //tbodyhoz csatolon
+    /**
+     * @type {HTMLTableCellElement} elso cella
+     */
+    const cell1 = createCell(newRow.mufaj, row) //elkeszitem a cellat
+    createCell(newRow.szerzo1, row) //elkeszitem a cellat
+    createCell(newRow.mu1, row) //elkeszitem a cellat ezt meg valtozoba is tarolom
+
+    if(newRow.szerzo2 || newRow.mu2){ //ha definialva van a szerzo2
+        cell1.rowSpan = 2 //cell1 rowSpanjat 2 re allitom
+
+        /**
+         * @type {HTMLTableRowElement} masodik sor
+         */
+        const row2 = document.createElement("tr") //elkeszitem a masodik sort
+        tableBody.appendChild(row2) //hozzacsatolom tbodyhoz
+        createCell(newRow.szerzo2, row2) //elkeszitem amasoik cellat 
+
+        if(newRow.mu2){ //ha van mu2 elkeszitem azt is
+            createCell(newRow.mu2, row2) //elkeszitem azt is
+        }
+        
+    }
+    
+}
+
+/**
+ * Megnezi, hogy nem ures e az input, ha ures hibauzenetet allit es hamissa teszi a validot
+ * 
+ * @param {HTMLInputElement} input amit validalni kell 
+ * @param {string} error uzi ha nem jo a valid
+ * @returns {boolean}
+ */
+function validateField(input, error){ //fuggvenyt keszitek 2 parameterrel
+
+    /**
+     * @type {boolean} az aktualis valid erteke
+     */
+    let valid = true //igazra allitom a valid erteket
+
+    if(input.value == ""){ //vizsgalom, hogy ures e az input
+        /**
+         * @type {HTMLDivElement} az pelda inputnak a parentdivje
+         */
+        const inputParent = input.parentElement //elkerem az elemet amiben benne van az input
+
+        /**
+         * @type {HTMLDivElement} erroros div
+         */
+        const errorDiv = inputParent.querySelector(".error") //elso error a diven belul
+        errorDiv.innerText = error //szoveget allitok
+        valid = false //a valid valtozot hamissa teszem
+    }
+    return valid //validdal visszaterek ami boolean ertek lesz
+}
+
+/**
+ * Validalja a bemeneti elemeket, es kiszedi a hibauzeneteket, ha pedig sikertelen a valid ujat rak
+ * 
+ * @param {HTMLInputElement} inputMufaj a mufaj inputja
+ * @param {HTMLInputElement} inputSzerzoElso a szerzoelso inputja
+ * @param {HTMLInputElement} inputMuElso a muelso inputja
+ * @param {HTMLFormElement} form a form
+ * @returns {boolean}
+ */
+function validateAllField(inputMufaj, inputSzerzoElso, inputMuElso, form){ //fuggvenyt hozok letre 4 parameterrel
+    
+    /**
+     * @type {boolean} kapcsolo ami addig igaz ha mind a 3 kotelezo input ki van toltve
+     */
+    let valid = true //valid valtozot letrehozok
+
+    
+    /**
+     * @type {NodeList} az error osztalyokkal rendelkezo elemek listajha
+     */
+    const errorDivList = form.querySelectorAll(".error") //minden elemet elkerek ami ilyen css osztallyal rendelkezik
+    for(const errorDiv of errorDivList){ //vegigmenyek az osszes elemen
+        errorDiv.innerText = "" //torlom az aktualis elem szoveget
+    }
+
+    if(!validateField(inputMufaj, "Műfaj kitöltáse kötelező")){ //negalom a fuggveny visszateresi erteket, ami ha igaz akkor hamissa teszem es nemtortenik semmi de ha hamis akkor igazza teszem es validot hamisra ateszem
+
+        valid = false //hamisra allitom
+    }
+
+    if(!validateField(inputSzerzoElso, "Szerző kitöltése kötelező")){ //negalom a fuggveny visszateresi erteket, ami ha igaz akkor hamissa teszem es nemtortenik semmi de ha hamis akkor igazza teszem es validot hamisra ateszem
+
+        valid = false //hamisra allitom
+    }
+
+    if(!validateField(inputMuElso, "Mű1 kitöltése kötelező")){ //negalom a fuggveny visszateresi erteket, ami ha igaz akkor hamissa teszem es nemtortenik semmi de ha hamis akkor igazza teszem es validot hamisra ateszem
+
+        valid = false //hamisra allitom
+    }
+
+    return valid //visszaterek a valid bool ertekevel
 }
