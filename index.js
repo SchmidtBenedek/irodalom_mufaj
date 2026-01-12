@@ -10,30 +10,56 @@ const dataArr = [ //Tombot deklaralok
         mufaj: "létértelmező vers", //mufaj tulajdonsag megadasa
         szerzo1: "Kosztolányi Dezső", //szerzo1 tulajdonsag megadasa
         mu1: "Boldog, Szomorú dal", //mu1 tulajdonsag megadasa
+        mu2: "Hajnali részegség", //mu2 tulajdonsag megadasa
     },
 
     { //masodik sor objektum
         mufaj: "kisregény", //mufaj tulajdonsag megadasa
         szerzo1: "Thomas Mann", //szerzo1 tulajdonsag megadasa
         mu1: "Tonio Kröger", //mu1 tulajdonsag megadasa
-        szerzo2: "Franz Kafka", //szerzo2 tulajdonsag megadasa
-        mu2: "Az átváltozás", //mu2 tulajdonsag megadasa
+        mu2: "Mario és a varázsló" //mu2 tulajdonsag megadasa
     },
 
     { //harmadik sor objektum
+        mufaj: "kisregény", //mufaj tulajdonsag megadasa
+        szerzo1: "Franz Kafka", //szerzo1 tulajdonsag megadasa
+        mu1: "Az átváltozás", //mu1 tulajdonsag megadasa
+        
+    },
+
+    { //negyedik sor objektum
         mufaj: "regény", //mufaj tulajdonsag megadasa
         szerzo1: "Móricz Zsigmond", //szerzo1 tulajdonsag megadasa
         mu1: "Úri muri", //mu1 tulajdonsag megadasa
-        szerzo2: "Wass Albert", //szerzo2 tulajdonsag megadasa
-        mu2: "Adjátok vissza a hegyeimet", //mu2 tulajdonsag megadasa
+        
+    },
+
+    { //otodik sor objektum
+        mufaj: "regény", //mufaj tulajdonsag megadasa
+        szerzo1: "Wass Albert", //szerzo1 tulajdonsag megadasa
+        mu1: "Adjátok vissza a hegyeimet", //mu1 tulajdonsag megadasa
+        
     },
 ]
 
 /**
- * @type {string[]} Fejlec tombb
+ * @type {{title: string, colspanIsTrue?: boolean}[]} //A fejlecet adattombje
  */
-const fejlec = ["Műfaj", "Szerző" ,"Mű"] //fejlec tombbot keszitek es beleteszem a fejlechez szukseges adatokat
+const fejlec = [ //Fejlec tomb deklaralasa
 
+    { // A fejlec elso objektuma
+        title: "Műfaj" //Fejlec elso adata
+    },
+
+    { // A fejlec masodik objektuma
+        title: "Szerző" //Fejlec masodik adata
+    },
+
+    { // A fejlec harmadik objektuma
+        title: "Mű", //Fejlec harmadik adata
+        colspanIsTrue: true // logikai ertek ami kell, hogy tudjuk hol kap colspant a fejlec
+    },
+]
 /**
  * @type {HTMLDivElement} js szekcio
  */
@@ -150,7 +176,11 @@ function renderHeader(fejlecList, parent){ //definialom a renderHeader fuggvenyt
          */
         const headCell = document.createElement('th') //fejlec aktualis cellajanak letrehozasa
         parent.appendChild(headCell) //hozzacsatolom a fejlechez a cellat
-        headCell.innerText = x //tartalma meg a tombb aktualis eleme lesz
+        headCell.innerText = x.title //tartalma meg a tombb aktualis eleme lesz
+
+        if(x.colspanIsTrue){ //Vizsgalom, hogy az aktualis objektumnak a colspanIsTrue erteke milyen, es ha igaz
+            headCell.colSpan = 2 //Beallitom a colSpan erteket 2 re
+        }
     }
 }
 
@@ -189,24 +219,19 @@ function renderTable(dataArr, tbody){  //renderTable fuggvenyt elkeszitem 2 para
          */
         const row = document.createElement("tr") //letrehozok 1 sort a tablazatnak
         tbody.appendChild(row) //hozzacsatolom a sort a tablazat torzsehez
+        
+        createCell(x.mufaj, row) //valtozoba eltarolom az elso cellat
+        createCell(x.szerzo1, row) //masodik cella eslo sor
         /**
          * @type {HTMLTableCellElement} elso cella a sroban
          */
-        const cell1 = createCell(x.mufaj, row) //valtozoba eltarolom az elso cellat
-        createCell(x.szerzo1, row) //masodik cella eslo sor
-        createCell(x.mu1, row) //harmadik cella elso sor
+        const cell3 = createCell(x.mu1, row) //harmadik cella elso sor
 
-        if(x.szerzo2 !== undefined && x.mu2 !== undefined){ //vizsgalom, hogy az aktualis objektumnak definialt e a szerzo2 es a mu2 parametere es ha igen
-            cell1.rowSpan = 2 //az elso cellanak a rowSpan erteket 2 re allitom
-            
-            /**
-             * @type {HTMLTableRowElement} uj sor
-             */
-            const row2 = document.createElement("tr") //letrehozom az uj sort
-            tbody.appendChild(row2) //tbodyhoz adom
-
-            createCell(x.szerzo2, row2) //es a maradek cellakat elkeszitem
-            createCell(x.mu2, row2) //ezt is
+        if(x.mu2){ //vizsgalom, hogy az aktualis objektumnak definialt a mu2 parametere es ha igen
+            createCell(x.mu2, row) //cellat elkeszitem
+        }
+        else { //maskulonben
+            cell3.colSpan = 2 //aharmadik cellanak a colSpan erteket 2 re allitom
         }
     }
 }
