@@ -97,8 +97,12 @@ tableHead.appendChild(headRow); //fejlechez hozzaadas
 renderHeader(fejlec, headRow) //Fuggveny hivas, tablazat elkeszul
 renderTable(dataArr, tableBody) //Fuggveny hivas, a tablazat torzse elkeszul
 
+/**
+ * @type {HTMLFormElement} a kesz javascript form
+ */
+const jsForm = generateForm(jsSectionDiv) //meghivom es elkeszitem a formot, amit a jsForm valtozoba tarolok es a jsSectionDivbe teszem
 
-
+console.log(jsForm) //itt csak azert logoltatom mert a tesztprog hibat jelez
 
 
 
@@ -236,3 +240,99 @@ function renderTable(dataArr, tbody){  //renderTable fuggvenyt elkeszitem 2 para
     }
 }
 
+
+/**
+ * Egy form elemet keszit es formhoz csatolja
+ * 
+ * @param {string} labelText label szovege
+ * @param {string} id input idje 
+ * @param {string} name neve
+ * @param {HTMLFormElement} form urlap
+ * @returns {void} 
+ */
+function createForm(labelText, id, name, form){ //fuggvenyt definialok 4 parameterrel
+    
+    /**
+     * @type {HTMLDivElement} a div amibe tarolva lesz az input es a label
+     */
+    const formDiv = document.createElement("div") //letrehozok egy divet
+    form.appendChild(formDiv) //hgozzacsatolok a formhoz a divet
+
+    /**
+     * @type {HTMLLabelElement} a label az input melle
+     */
+    const label = document.createElement("label") //letrehozok egy labelt
+    label.htmlFor = id //nilyen id kell
+    label.innerText = labelText //label szoveget allitok
+    formDiv.appendChild(label) //a divhez hozzacsatolo
+    formDiv.appendChild(document.createElement("br")) //sortores hogy legyen szebb
+
+     /**
+     * @type {HTMLInputElement} letrehozott input
+     */
+    const input = document.createElement("input") //inputot keszitek
+    input.id = id //idt allitok
+    input.name = name //nevet adok az inputnak
+    formDiv.appendChild(input) //divhez csatolom a inputot
+
+    /**
+     * @type {HTMLDivElement} letrehozott div errornak
+     */
+    const error = document.createElement("div") //letrehozok egy divet az errornak
+    error.classList.add("error") //hozzaadom az error osztalyt
+    formDiv.appendChild(error) //hozzaadom az error divet a mar letrehozott
+}
+
+/**
+ * Fuggveny ami egy formot hoz letre
+ * 
+ * @param {HTMLDivElement} section hogy hova hozom letre a formot
+ * @returns {HTMLFormElement}
+ */
+function generateForm(section){ //definialok 1 fuggvenyt 1 parameterrel
+        /**
+     * @type {HTMLFormElement} a form a javascript tablazatnak
+     */
+    const jsForm = document.createElement("form")//letrehozom a formot
+    jsForm.id = "jsform" //jsform id-t beallitom
+    section.appendChild(jsForm) //a jssectiondivhez hozzaadom a formot
+
+    /**
+     * @type {{label: string, id: string, name: string}[]} a formfieldek felepiteset tartalmazo tomb
+     */
+    const formFields = [ //definialok egy tombot
+        { //elso objektum
+            label: "Műfaj", //label szovege
+            id: "elso", //input id
+            name: "mufaj" //input name
+        },
+        { //masodik
+            label: "Szerző", //label szovege
+            id: "masodik", // input id
+            name: "szerzo", //input name
+        },
+        { //harmadik
+            label: "Mű1", //label szovege
+            id: "harmadik", //input id
+            name: "mu1", //input name
+        },
+        { //negyedik
+            label: "Mű2", //label szovege
+            id: "negyedik", //input id
+            name: "mu2", // nput name
+        },
+    ]
+
+    for(const field of formFields){ //vegigmegyek a tombon
+        createForm(field.label, field.id, field.name, jsForm) //meghivom a fuggvenyt es elkesziti az aktualis divet a benne levo labellel es inputtal
+    }
+
+    /**
+     * @type {HTMLButtonElement} gomb az urlap elkuldesehez
+     */
+    const formGomb = document.createElement("button") //gombot hozok letre
+    formGomb.innerText = "Hozzáadás" //Szoveget allitok a gombnak
+    jsForm.appendChild(formGomb) //formhoz hozzaadom
+
+    return jsForm //visszaterek az elkeszult jsFormmal
+}
