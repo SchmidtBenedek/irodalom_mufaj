@@ -128,6 +128,7 @@ select.addEventListener("change", function(e){ //esememy kezelot keszitek change
 /**
  * 
  * @param {HTMLInputElement} input selectbol az input
+ * @returns {void}
  */
 function updateSelect(input){ //fuggvenyt keszitek a select kezelesre
     /**
