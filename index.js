@@ -125,31 +125,6 @@ select.addEventListener("change", function(e){ //esememy kezelot keszitek change
     
 })
 
-/**
- * 
- * @param {HTMLInputElement} input selectbol az input
- * @returns {void}
- */
-function updateSelect(input){ //fuggvenyt keszitek a select kezelesre
-    /**
-     * @type {HTMLDivElement} jssection divje
-     */
-    const jssection = document.getElementById("jssection") //elkerem a jssection divet id alapjan
-
-    /**
-     * @type {HTMLDivElement} a htmlsection divje
-     */
-    const htmlsection = document.getElementById("htmlsection") //elkerem a html divet id alapjan
-
-    if(input.value == "jssection"){ //vizsgalom hogy az input erteke "jssection" talan
-        jssection.classList.remove("hide") //ha igen leszedem a hide css tulajdonsagot
-        htmlsection.classList.add("hide")// es eltuntetem a htmlsectiont
-    }
-    else if(input.value == "htmlsection"){ //vizsgalom hogy az input erteke "htmlsection" talan
-        jssection.classList.add("hide") //ha igen hozzaadom a hide css tulajdonsagot
-        htmlsection.classList.remove("hide")// es leszedem a hideot a htmlsectionrol
-    }
-}
 
 /**
  * @type {HTMLFormElement} a html form
@@ -382,7 +357,31 @@ function renderTable(dataArr, tbody){  //renderTable fuggvenyt elkeszitem 2 para
     }
 }
 
+/**
+ * 
+ * @param {HTMLInputElement} input selectbol az input
+ * @returns {void}
+ */
+function updateSelect(input){ //fuggvenyt keszitek a select kezelesre
+    /**
+     * @type {HTMLDivElement} jssection divje
+     */
+    const jssection = document.getElementById("jssection") //elkerem a jssection divet id alapjan
 
+    /**
+     * @type {HTMLDivElement} a htmlsection divje
+     */
+    const htmlsection = document.getElementById("htmlsection") //elkerem a html divet id alapjan
+
+    if(input.value == "jssection"){ //vizsgalom hogy az input erteke "jssection" talan
+        jssection.classList.remove("hide") //ha igen leszedem a hide css tulajdonsagot
+        htmlsection.classList.add("hide")// es eltuntetem a htmlsectiont
+    }
+    else if(input.value == "htmlsection"){ //vizsgalom hogy az input erteke "htmlsection" talan
+        jssection.classList.add("hide") //ha igen hozzaadom a hide css tulajdonsagot
+        htmlsection.classList.remove("hide")// es leszedem a hideot a htmlsectionrol
+    }
+}
 
 /**
  * Egy form elemet keszit es formhoz csatolja
