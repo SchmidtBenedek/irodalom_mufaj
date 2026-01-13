@@ -65,6 +65,7 @@ const fejlec = [ //Fejlec tomb deklaralasa
  */
 const jsSectionDiv = document.createElement("div"); //divet keszitek
 jsSectionDiv.id = "jssection"; //idt adok a divnek
+jsSectionDiv.classList.add("hide") //hide osztalyt hozzaadom hogy ne legyen lathato
 document.body.appendChild(jsSectionDiv) //bodyhoz csatolom
 
 /**
@@ -112,6 +113,7 @@ const jsForm = generateForm(jsSectionDiv) //meghivom es elkeszitem a formot, ami
  * @type {HTMLSelectElement} a valaszto
  */
 const select = document.getElementById("tableselector") //lekerem a selectet
+updateSelect(select)
 
 select.addEventListener("change", function(e){ //esememy kezelot keszitek change esemenyre
 
@@ -119,7 +121,15 @@ select.addEventListener("change", function(e){ //esememy kezelot keszitek change
      * @type {HTMLSelectElement} a targetben levo select
      */
     const target = e.target //targetet valtozova tarolom
+    updateSelect(target)//meghivom a fuggvenyt
+    
+})
 
+/**
+ * 
+ * @param {HTMLInputElement} input selectbol az input
+ */
+function updateSelect(input){ //fuggvenyt keszitek a select kezelesre
     /**
      * @type {HTMLDivElement} jssection divje
      */
@@ -130,16 +140,15 @@ select.addEventListener("change", function(e){ //esememy kezelot keszitek change
      */
     const htmlsection = document.getElementById("htmlsection") //elkerem a html divet id alapjan
 
-    if(target.value == "jssection"){ //vizsgalom hogy a target erteke "js" talan
+    if(input.value == "jssection"){ //vizsgalom hogy az input erteke "jssection" talan
         jssection.classList.remove("hide") //ha igen leszedem a hide css tulajdonsagot
         htmlsection.classList.add("hide")// es eltuntetem a htmlsectiont
     }
-    else if(target.value == "htmlsection"){ //vizsgalom hogy a target erteke "html" talan
+    else if(input.value == "htmlsection"){ //vizsgalom hogy az input erteke "htmlsection" talan
         jssection.classList.add("hide") //ha igen hozzaadom a hide css tulajdonsagot
         htmlsection.classList.remove("hide")// es leszedem a hideot a htmlsectionrol
     }
-})
-
+}
 
 /**
  * @type {HTMLFormElement} a html form
@@ -371,6 +380,7 @@ function renderTable(dataArr, tbody){  //renderTable fuggvenyt elkeszitem 2 para
         }
     }
 }
+
 
 
 /**
